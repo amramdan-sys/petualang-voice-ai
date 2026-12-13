@@ -1,22 +1,41 @@
-PETUALANG VOICE AI - WEBSITE PRIBADI (VERSI AWAL)
+PETUALANG VOICE AI v2.0 — PAKET WEBSITE
 
-Cara mencoba di komputer:
-1. Ekstrak ZIP.
-2. Buka folder petualang_voice_ai.
-3. Klik dua kali index.html. Jika browser membatasi koneksi, jalankan melalui hosting statis HTTPS.
+Isi paket:
+- index.html, styles.css, app.js, ui.js, dsp.js, g2p.js, en_dict.js, wav.js
+- models/arbo_paradee_8m.onnx dan models/vocab.json
+- samples/: contoh audio Nina dan Omar dari proyek sumber
 
-Cara menerbitkan gratis dengan GitHub Pages:
-1. Buat/login akun GitHub.
-2. Buat repository baru bernama petualang-voice-ai dan pilih Public.
-3. Unggah file index.html ke repository (Add file > Upload files).
-4. Buka Settings > Pages.
-5. Pada Build and deployment, pilih Deploy from a branch.
-6. Pilih branch main dan folder /(root), lalu Save.
-7. Tunggu proses selesai. Alamat situs akan berbentuk https://NAMA-AKUN.github.io/petualang-voice-ai/.
+FITUR STUDIO
+- Sintesis teks Bahasa Indonesia dan Inggris.
+- Lima persona suara pria di studio: Arbo, Bimo, Dimas, Danu, dan Bayu.
+- Pengaturan kecepatan.
+- Unduh hasil audio WAV.
+- Model diproses di browser menggunakan ONNX Runtime Web dan disimpan ke cache browser setelah diunduh.
+- Tidak memerlukan API Key atau server TTS berbayar.
 
-CATATAN PENTING:
-- Website ini memakai endpoint anonim TTS.ai tanpa API key. Dokumentasi layanan menyebut akses anonim maksimal 500 karakter per permintaan dan batas harian per IP; kebijakan dapat berubah.
-- Suara yang tampil di pilihan berasal dari katalog layanan saat halaman dibuka. Tidak semua bahasa yang diminta tersedia; pilihan bahasa yang belum ada akan menampilkan keterangan.
-- Naskah dikirim ke layanan TTS.ai untuk diproses. Jangan masukkan data rahasia/pribadi.
-- Hosting GitHub Pages gratis untuk repository publik. File website ini tidak memuat API key atau rahasia.
-- Ini prototipe awal; koneksi browser ke API dapat dipengaruhi kebijakan CORS atau perubahan layanan pihak ketiga.
+CATATAN PENTING
+1. Model yang disertakan adalah Paradee-8M (sekitar 9 MB), bukan model VITS Nina/Omar.
+2. Nina dan Omar pada bagian sampel adalah berkas audio contoh. Bukan pilihan suara aktif pada Studio WASM.
+3. Studio saat ini mendukung Bahasa Indonesia dan Inggris. Belum ada dukungan yang terverifikasi untuk Arab, Sunda, atau Jawa.
+4. Lima nama persona suara pria merupakan variasi karakter hasil pemrosesan DSP dari model yang sama, bukan lima model suara independen.
+5. Pemrosesan lokal membutuhkan browser modern dan koneksi internet pertama kali untuk memuat pustaka ONNX Runtime dari CDN dan mengunduh model. Setelah model tersimpan di cache, sebagian fungsi dapat digunakan kembali tanpa mengunduh model.
+6. Performa bergantung pada kemampuan komputer/HP dan browser. Model sekitar 9 MB, tetapi runtime browser dan memori tambahan juga diperlukan.
+
+CARA MEMPERBARUI WEBSITE GITHUB PAGES
+1. Ekstrak ZIP ini di komputer.
+2. Buka repository GitHub: petualang-voice-ai.
+3. Klik Add file > Upload files.
+4. Unggah SEMUA ISI folder petualang_voice_ai_v2 ke root repository (jangan unggah folder induk sebagai satu folder tambahan).
+   Pastikan index.html berada langsung di root repository.
+   Pastikan folder models dan samples ikut terunggah dengan struktur yang sama.
+5. Jika GitHub bertanya tentang file yang sudah ada, pilih untuk mengganti/commit perubahan.
+6. Klik Commit changes.
+7. Tunggu GitHub Pages selesai menerbitkan perubahan, lalu muat ulang website.
+
+JANGAN HAPUS file lama sebelum paket baru siap diunggah. Sebaiknya simpan salinan ZIP versi lama sebagai cadangan.
+
+KREDIT
+Mesin dan kode sumber ArboTTS Demo oleh ARBO-TEAM:
+https://github.com/ARBO-TEAM/arbotts-demo
+Proyek utama:
+https://github.com/ARBO-TEAM/arboTTS
